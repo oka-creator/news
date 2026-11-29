@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日のテックニュース | 2026年11月29日</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f5f8;
+    --surface: #ffffff;
+    --text: #1a1a2e;
+    --text-sub: #555568;
+    --text-light: #8888a0;
+    --border: #e4e4ec;
+    --accent: #ff6b35;
+    --accent-hover: #e85d2c;
+    --tag-bg: #f0f0f5;
+    --shadow: 0 1px 8px rgba(0,0,0,0.05);
+    --shadow-hover: 0 4px 20px rgba(0,0,0,0.09);
+    --radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* ---- Header ---- */
+  header {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .date-display {
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* ---- Date nav ---- */
+  .date-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px 0 24px;
+  }
+  .date-nav input[type="date"] {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    outline: none;
+  }
+  .date-nav input[type="date"]:focus { border-color: var(--accent); }
+  .date-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .date-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---- Tabs ---- */
+  .tabs {
+    display: flex;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  .tab {
+    flex: 1;
+    padding: 10px 6px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-light);
+    cursor: pointer;
+    border-radius: 9px;
+    transition: all 0.2s ease;
+    text-align: center;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--text-sub); background: var(--tag-bg); }
+  .tab.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(255,107,53,0.25);
+  }
+  .tab-icon { display: block; font-size: 18px; margin-bottom: 3px; }
+
+  /* ---- Article card ---- */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .article {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s, transform 0.15s;
+    animation: fadeIn 0.35s ease both;
+  }
+  .article:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+  .article:nth-child(2) { animation-delay: 0.07s; }
+  .article:nth-child(3) { animation-delay: 0.14s; }
+
+  .article-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .impact-badge {
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .impact-high   { background: #fff0ed; color: #d94432; }
+  .impact-medium { background: #fff8ed; color: #c96d10; }
+  .impact-low    { background: #edf4ff; color: #3578c5; }
+
+  .article-source { font-size: 12px; color: var(--text-light); }
+
+  .article-title {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.55;
+    margin-bottom: 8px;
+  }
+
+  .article-summary {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.9;
+    margin-bottom: 14px;
+  }
+
+  .article-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .article-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--text-sub);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .source-link:hover { color: var(--accent-hover); }
+
+  /* ---- Footer ---- */
+  footer {
+    text-align: center;
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-tags { font-size: 13px; color: var(--accent); font-weight: 700; }
+  .footer-info { font-size: 11.5px; color: var(--text-light); margin-top: 4px; }
+
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--text-light); }
+  .empty-state p { font-size: 14px; margin-top: 10px; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 520px) {
+    .container { padding: 20px 14px 40px; }
+    .article { padding: 18px; }
+    h1 { font-size: 20px; }
+    .tab { font-size: 11px; padding: 9px 4px; }
+    .tab-icon { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-row">
+      <span style="font-size:26px">📰</span>
+      <h1>今日のテックニュース</h1>
+    </div>
+    <div class="date-display">2026年11月29日</div>
+  </header>
+
+  <nav class="date-nav">
+    <button class="date-btn" onclick="navigateDate(-1)">&larr; 前日</button>
+    <input type="date" id="datePicker" onchange="loadDate(this.value)" />
+    <button class="date-btn" onclick="navigateDate(1)">翌日 &rarr;</button>
+  </nav>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+
+  <footer>
+    <div class="footer-tags">#個人開発 #生成AI #めんどい駆動開発</div>
+    <div class="footer-info">Powered by Gemini API &times; GitHub Actions &#x2502; 毎朝 7:00 自動更新</div>
+  </footer>
+</div>
+
+<script>
+const categories = [{"name":"生成AI・LLM","icon":"robot","articles":[{"title":"OpenAIがAppleを商標秘密窃取で反訴","summary":"OpenAIは、Appleが取引先の企業に「不当な圧力をかけた」と主張し、Appleを反訴しました。ChatGPTをApple製品に組み込むなど協力関係にあった両社が法廷で争う構図となり、AI企業と大手プラットフォームの力関係や、AIを搭載した機器開発競争に影響を与える可能性があります。この訴訟は、AI業界における競争環境とパートナーシップのあり方に大きな疑問を投げかけます。開発者にとっては、大手プラットフォームとの協業リスクや知的財産保護の重要性が再認識されるでしょう。","source":"AIニュース","url":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGhkqtmoDgTlniYFwpt6TFC7w8wy63z0AfyfNNy8xKvg1MTcY55jSHY2TIc9smgX1k2nvjlKknzAn6b9edr62pZQUARQh5KyYYfJ-IfGJPo3FQ5uvv2LGSsZCVDULxl3wQOFs5DWCSTqS6v-WMmyMpRCe1wgavQC0tQ4THKIaAz","impact":"high","tags":["OpenAI","Apple","訴訟","AIビジネス"]},{"title":"Hugging Face上でマルウェアを仕込んだGGUF形式のLLMモデルの被害が2400人に","summary":"AIモデルの共有サイトHugging Faceで、マルウェアが仕込まれたGGUF形式のLLMモデルが配布され、2400人以上の被害者が出たことが報じられました。GGUFはローカルLLMを手元のPCで動かす際によく使われる形式であり、モデルファイル自体が攻撃の入り口になったこの事例は、AIサプライチェーンのリスクを示しています。ローカルLLMを利用する際には、配布元の信頼性をこれまで以上に確認することが重要です。開発者は、オープンソースAIモデルの利用におけるセキュリティリスクを深く認識し、厳格な検証プロセスを導入する必要があります。","source":"AIニュース","url":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGhkqtmoDgTlniYFwpt6TFC7w8wy63z0AfyfNNy8xKvg1MTcY55jSHY2TIc9smgX1k2nvjlKknzAn6b9edr62pZQUARQh5KyYYfJ-IfGJPo3FQ5uvv2LGSsZCVDULxl3wQOFs5DWCSTqS6v-WMmyMpRCe1wgavQC0tQ4THKIaAz","impact":"high","tags":["Hugging Face","マルウェア","LLMセキュリティ","GGUF"]},{"title":"Sakana AIが300億パラメータの国産LLM「Namazu Small」を発表","summary":"日本のAIスタートアップSakana AIは、300億パラメータの大規模言語モデル（LLM）「Sakana Namazu Small」を発表しました。NVIDIAのオープンモデルをベースに独自の追加学習を施すことで、全25種類の性能評価テストの平均スコアで約4倍の規模を持つ1200億パラメータのモデルを上回る性能を発揮しています。企業の自社環境での運用も視野に入っており、オンプレミスでの提供が予定されています。これは、限られたリソースで高性能な国産AIを開発できる可能性を示し、日本のAIエコシステムに貢献するでしょう。開発者は、より効率的なモデル選択肢として注目できます。","source":"AIニュース","url":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGhkqtmoDgTlniYFwpt6TFC7w8wy63z0AfyfNNy8xKvg1MTcY55jSHY2TIc9smgX1k2nvjlKknzAn6b9edr62pZQUARQh5KyYYfJ-IfGJPo3FQ5uvv2LGSsZCVDULxl3wQOFs5DWCSTqS6v-WMmyMpRCe1wgavQC0tQ4THKIaAz","impact":"medium","tags":["Sakana AI","国産LLM","Namazu Small","AIモデル"]}]},{"name":"個人開発・インディーハッカー","icon":"rocket","articles":[{"title":"価格.comがAI主導でレガシーシステムを刷新する「DODAI」プロジェクトを推進","summary":"価格.comは、約30年間運用されてきたC#とClassic ASPで動く約960万行のレガシーシステムを、Python、FastAPI、htmxを用いてAI主導で書き換える「DODAI」プロジェクトを進めています。カテゴリによってはコード量が最大43.4%削減される可能性がある一方で、設計者の月額AI利用料が440万円に達するケースも報告されており、AIを活用した大規模なシステム刷新における開発効率とコストに関する具体的な情報が示されています。この事例は、AIによるレガシーコード刷新の可能性と、それに伴うコスト面の課題を浮き彫りにします。個人開発者やインディーハッカーは、AIツールの導入コストと効果のバランスを考慮する上で貴重な情報となるでしょう。","source":"ビジネス+IT","url":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGR93nvWSDzxn8hy9DUSggXiTBuudekedr5ZwXB-EEmbJ14eytLHFEiwYMpuRfvN6sp9JsDfHda22hcoFN2pY6YtnJBmmg1ekgcsLbMIXkLcHxrGYjAcCk=","impact":"high","tags":["レガシーシステム","AI開発","DODAI","価格.com"]},{"title":"Xiaomi 18 Proの背面ディスプレイでAIによるアプリ自作が可能に","summary":"11月27日に発売された新型フラッグシップスマートフォン「Xiaomi 18 Pro」シリーズには、背面ディスプレイに生成AI（GenAIアプリ）を搭載し、プロンプトを1言入力するだけで自分だけのアプリを自作できる機能が目玉として搭載されました。これにより、ユーザーは背面ディスプレイを単なる通知表示だけでなく、よりパーソナルで実験的な用途に活用できるようになります。この機能は、一般ユーザーがAIを活用して手軽にアプリケーションを創造できる新たな可能性を開き、個人開発者にとっては、AIを活用した新しいユーザーインターフェースやデバイス連携のヒントとなるかもしれません。","source":"Xiaomi Japan","url":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFtT0YZZGVrsda9xrmdVZ8pCYFoRB3ZEbiEjDtA4v-saThQbgDQR2MELVjipkwUJ4yFZ0ncvKRxY5Sazlf1M-2pnrIjXw2_-LITbo3B_aekN9bae5yuMYzwo2mR","impact":"medium","tags":["Xiaomi","GenAIアプリ","スマートフォン","個人開発"]},{"title":"起動0.1秒でAIとチャットできる24KBのアセンブリ製OS「llm.asm」が登場","summary":"開発者のalesha-pro氏が、起動からわずか0.1秒で大規模言語モデル（LLM）とチャットできる専用OS「llm.asm」を公開しました。このOSはLinuxやWindowsを含まず、わずか24KBのアセンブリで書かれており、AlibabaのQwen3-0.6Bモデルを搭載しています。作者は、Linux上のllama.cppと比較して最大54%高速に動作すると主張しており、極限まで最適化された個人開発の可能性を示しています。この事例は、リソースが限られた環境でのAI活用や、超軽量システム開発の新たな方向性を提示し、インディーハッカーに大きなインスピレーションを与えるでしょう。","source":"Hacker News","url":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHeGqhUPZffYamu0x2oAAJpgJ7fau6F4eVphHNfq0S7oMmjiH_3SjHsGBHC67wcsZ-XfSVendoa2uy7GqxDuqdDnf-JfyEOFTa6GYWwaJfIt4GokVn78I0ymQn2zM3wfD0=","impact":"high","tags":["アセンブリ","軽量OS","LLM","個人開発"]}]},{"name":"テック全般","icon":"laptop","articles":[{"title":"Waymoのロボタクシー、暴風雨や洪水によりベイエリア全域で運行停止","summary":"米Google系の自動運転開発企業Waymoは、サンフランシスコを襲った暴風雨と道路の冠水を受け、ベイエリア全域でロボタクシーの運行を停止しました。その後も記録的な高潮と嵐の予報を前に2度目の運行停止に踏み切っており、悪天候時における自動運転技術の運用課題が浮き彫りになっています。2027年には日本での初期運行が予定されており、今後の運行基準が注目されます。この出来事は、自動運転技術が直面する現実世界の複雑な課題を示し、開発者にとっては、極限状態での安全性と信頼性を確保するためのさらなる技術革新が求められることを意味します。","source":"自動運転ラボ","url":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGh2BmLzY9Wp0tvRto_acpG609cho55ieiDknTwU8gwejemtEB9XQaIBr2LTDlM0p86AibpxuVGuy-r2SQEpPWEVR4vQ6eD2Y2_vzT5uZUuEqeWkTs8wnbG-JW89g==","impact":"medium","tags":["Waymo","自動運転","悪天候","安全性"]},{"title":"米空軍の中核クラウド「Cloud One」に不正侵入、米サイバー軍が調査","summary":"米空軍の中核クラウド基盤「Cloud One」がサイバー攻撃による不正侵入を受けたと報じられ、米サイバー軍が調査を開始しました。北米の防空レーダー情報や世界各地の弾薬管理を担う基幹インフラへの攻撃であり、政府機関のセキュリティリスクとサイバー攻撃の脅威が改めて浮き彫りになっています。この事件は、国家レベルの重要インフラにおけるサイバーセキュリティの脆弱性を露呈させ、あらゆるシステム開発者に対し、セキュリティ対策の強化と最新の脅威への対応が不可欠であることを強く示唆しています。","source":"ビジネス+IT","url":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGKTeEmcpHUnh2bZgs7sRQ93yuUgefE6sKG7dMGSdSO7Qp4owbFIvz_SGBOp04jHqmRhUlwdRHesJc0BxLjFAZms9EqDR4YOMUIRqDc_XrO80caIPBx4vuiyE_7myrmiFwa2ZIJ","impact":"high","tags":["サイバー攻撃","クラウドセキュリティ","米空軍","Cloud One"]},{"title":"イーサリアムが量子コンピューター時代に備え暗号技術を刷新へ、「Keccak-256」を推奨","summary":"イーサリアムの開発チームEthlabsは、量子コンピューターの脅威に備え、暗号技術を刷新する計画を進めています。2027年の基本目標として「pqai-ready」を掲げ、合意層を耐量子化し、利用者がアカウントの署名方式を変更できるようにする案を提案しています。現行の暗号方式が安全に利用できる間は従来の処理容量を維持し、緊急時には処理容量を縮小して稼働を続ける方針です。この動きは、ブロックチェーン技術の長期的な安全性と持続可能性を確保するための重要なステップであり、暗号技術や分散型システムに関わる開発者にとって、将来の技術動向を理解し、対応を検討する上で極めて重要な情報となります。","source":"XenoSpectrum","url":"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHRydos117Jiom1N-647K8dvHmUsBh5chg_laK1ifKW2pS7ryeGZkVCyPjWnrJ-I1SVluxS46Eo6s8O9HVKnsVKpa4hFqgXxDIWWyubMtY4tbXq_IfpfTuxLV_zyCuzt3j_2wgCcHQZZNmztxTFES2VVAJ5v0xTvEEHaTFCKKg-wtbv","impact":"high","tags":["イーサリアム","量子コンピューター","暗号技術","ブロックチェーン"]}]}];
+const ARCHIVE_BASE = './archive/';
+let activeTab = 0;
+
+const ICONS = { robot: '\u{1F916}', rocket: '\u{1F680}', laptop: '\u{1F4BB}' };
+
+function renderTabs() {
+  const el = document.getElementById('tabs');
+  el.innerHTML = categories.map((c, i) =>
+    '<button class="tab' + (i === activeTab ? ' active' : '') + '" onclick="switchTab(' + i + ')">' +
+    '<span class="tab-icon">' + (ICONS[c.icon] || '') + '</span>' + c.name + '</button>'
+  ).join('');
+}
+
+function renderArticles(ci) {
+  const cat = categories[ci];
+  if (!cat || !cat.articles || cat.articles.length === 0) {
+    document.getElementById('content').innerHTML = '<div class="empty-state"><p>\u{1F4ED} この日の記事はありません</p></div>';
+    return;
+  }
+
+  const linkIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+
+  var html = '<div class="tab-content active">';
+  for (var i = 0; i < cat.articles.length; i++) {
+    var a = cat.articles[i];
+    var ic = 'impact-' + (a.impact || 'medium');
+    var il = (a.impact || 'medium').toUpperCase();
+    if (il === 'MEDIUM') il = 'MID';
+    var tags = '';
+    if (a.tags) {
+      for (var t = 0; t < a.tags.length; t++) {
+        tags += '<span class="tag">' + a.tags[t] + '</span>';
+      }
+    }
+    var link = '';
+    if (a.url && a.url !== '#') {
+      link = '<a href="' + a.url + '" target="_blank" rel="noopener" class="source-link">' + linkIcon + ' \u30BD\u30FC\u30B9\u3092\u8AAD\u3080</a>';
+    }
+    html += '<div class="article">' +
+      '<div class="article-top"><span class="impact-badge ' + ic + '">' + il + '</span><span class="article-source">' + a.source + '</span></div>' +
+      '<h3 class="article-title">' + a.title + '</h3>' +
+      '<p class="article-summary">' + a.summary + '</p>' +
+      '<div class="article-footer"><div class="article-tags">' + tags + '</div>' + link + '</div>' +
+      '</div>';
+  }
+  html += '</div>';
+  document.getElementById('content').innerHTML = html;
+}
+
+function switchTab(i) { activeTab = i; renderTabs(); renderArticles(i); }
+
+function getTodayStr() {
+  var d = new Date();
+  var jst = new Date(d.getTime() + (9 * 3600000) + (d.getTimezoneOffset() * 60000));
+  return jst.toISOString().slice(0, 10);
+}
+
+function initDatePicker() { document.getElementById('datePicker').value = getTodayStr(); }
+
+function navigateDate(delta) {
+  var p = document.getElementById('datePicker');
+  var d = new Date(p.value);
+  d.setDate(d.getDate() + delta);
+  p.value = d.toISOString().slice(0, 10);
+  loadDate(p.value);
+}
+
+function loadDate(ds) {
+  if (ds === getTodayStr()) { window.location.href = './'; return; }
+  window.location.href = ARCHIVE_BASE + ds + '.html';
+}
+
+renderTabs();
+renderArticles(0);
+initDatePicker();
+</script>
+</body>
+</html>
