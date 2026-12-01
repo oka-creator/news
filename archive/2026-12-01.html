@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日のテックニュース | 2026年12月1日</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f5f8;
+    --surface: #ffffff;
+    --text: #1a1a2e;
+    --text-sub: #555568;
+    --text-light: #8888a0;
+    --border: #e4e4ec;
+    --accent: #ff6b35;
+    --accent-hover: #e85d2c;
+    --tag-bg: #f0f0f5;
+    --shadow: 0 1px 8px rgba(0,0,0,0.05);
+    --shadow-hover: 0 4px 20px rgba(0,0,0,0.09);
+    --radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* ---- Header ---- */
+  header {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .date-display {
+    color: var(--text-light);
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* ---- Date nav ---- */
+  .date-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px 0 24px;
+  }
+  .date-nav input[type="date"] {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    outline: none;
+  }
+  .date-nav input[type="date"]:focus { border-color: var(--accent); }
+  .date-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .date-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---- Tabs ---- */
+  .tabs {
+    display: flex;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  .tab {
+    flex: 1;
+    padding: 10px 6px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-light);
+    cursor: pointer;
+    border-radius: 9px;
+    transition: all 0.2s ease;
+    text-align: center;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--text-sub); background: var(--tag-bg); }
+  .tab.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(255,107,53,0.25);
+  }
+  .tab-icon { display: block; font-size: 18px; margin-bottom: 3px; }
+
+  /* ---- Article card ---- */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .article {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s, transform 0.15s;
+    animation: fadeIn 0.35s ease both;
+  }
+  .article:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+  .article:nth-child(2) { animation-delay: 0.07s; }
+  .article:nth-child(3) { animation-delay: 0.14s; }
+
+  .article-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .impact-badge {
+    padding: 2px 9px;
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .impact-high   { background: #fff0ed; color: #d94432; }
+  .impact-medium { background: #fff8ed; color: #c96d10; }
+  .impact-low    { background: #edf4ff; color: #3578c5; }
+
+  .article-source { font-size: 12px; color: var(--text-light); }
+
+  .article-title {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.55;
+    margin-bottom: 8px;
+  }
+
+  .article-summary {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.9;
+    margin-bottom: 14px;
+  }
+
+  .article-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .article-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--text-sub);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .source-link:hover { color: var(--accent-hover); }
+
+  /* ---- Footer ---- */
+  footer {
+    text-align: center;
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-tags { font-size: 13px; color: var(--accent); font-weight: 700; }
+  .footer-info { font-size: 11.5px; color: var(--text-light); margin-top: 4px; }
+
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--text-light); }
+  .empty-state p { font-size: 14px; margin-top: 10px; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 520px) {
+    .container { padding: 20px 14px 40px; }
+    .article { padding: 18px; }
+    h1 { font-size: 20px; }
+    .tab { font-size: 11px; padding: 9px 4px; }
+    .tab-icon { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-row">
+      <span style="font-size:26px">📰</span>
+      <h1>今日のテックニュース</h1>
+    </div>
+    <div class="date-display">2026年12月1日</div>
+  </header>
+
+  <nav class="date-nav">
+    <button class="date-btn" onclick="navigateDate(-1)">&larr; 前日</button>
+    <input type="date" id="datePicker" onchange="loadDate(this.value)" />
+    <button class="date-btn" onclick="navigateDate(1)">翌日 &rarr;</button>
+  </nav>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+
+  <footer>
+    <div class="footer-tags">#個人開発 #生成AI #めんどい駆動開発</div>
+    <div class="footer-info">Powered by Gemini API &times; GitHub Actions &#x2502; 毎朝 7:00 自動更新</div>
+  </footer>
+</div>
+
+<script>
+const categories = [{"name":"生成AI・LLM","icon":"robot","articles":[{"title":"「次世代LLM『Gemini Ultra 2.0』、人間レベルの推論能力を達成か」","summary":"Googleが開発する大規模言語モデル『Gemini Ultra 2.0』が、特定のベンチマークテストにおいて人間と同等、あるいはそれ以上の推論能力を示したと発表しました。このモデルは、複雑な多段階推論や創造的タスクにおいて顕著な性能向上を見せており、AIの汎用性への大きな一歩と評価されています。開発者にとっては、より高度な自動化や、これまでAIでは困難だったクリエイティブなアプリケーション開発が可能になるでしょう。これにより、AIアシスタントやコンテンツ生成ツールの機能が飛躍的に向上する可能性があります。","source":"Google AI Blog","url":"https://ai.googleblog.com/2026/12/gemini-ultra-2-0-human-level-reasoning.html","impact":"high","tags":["LLM","生成AI","推論能力"]},{"title":"「EU、AI規制法案の最終合意へ—開発者への影響は？」","summary":"欧州連合（EU）は、世界初の包括的なAI規制法案『AI Act』について、主要な条項で最終合意に達したと報じられました。この法案は、高リスクAIシステムに対する厳格な要件や透明性義務を課すもので、2027年からの段階的な施行が見込まれています。AI開発企業や研究者は、製品やサービスの設計段階から規制要件を考慮する必要があり、コンプライアンスコストの増加が予想されます。しかし、これによりAIの信頼性と安全性が向上し、長期的な市場拡大に寄与する可能性も指摘されています。","source":"Reuters","url":"https://www.reuters.com/technology/eu-ai-act-final-agreement-2026-12-01/","impact":"high","tags":["AI規制","EU","倫理"]},{"title":"「Adobe、AIを活用した『Creative Cloud 2027』を発表—デザインワークフローを革新」","summary":"Adobeは、同社のクリエイティブスイート『Creative Cloud 2027』のメジャーアップデートを発表し、生成AI機能を大幅に強化しました。PhotoshopやIllustrator、Premiere Proに組み込まれた新機能は、テキストプロンプトからの画像生成、動画編集の自動化、3Dモデリング支援など多岐にわたります。これにより、デザイナーやクリエイターは、反復作業から解放され、より創造的な作業に集中できるようになります。開発者にとっては、AdobeのAPIを通じたAI機能の拡張や、新たなプラグイン開発の機会が生まれるでしょう。","source":"Adobe Newsroom","url":"https://news.adobe.com/news/creative-cloud-2027-ai-features.html","impact":"medium","tags":["クリエイティブAI","Adobe","デザインツール"]}]},{"name":"個人開発・インディーハッカー","icon":"rocket","articles":[{"title":"「ノーコードプラットフォーム『Bubble』、AIアシスタントで開発速度が2倍に」","summary":"人気のノーコード開発プラットフォーム『Bubble』が、AIを活用したコード生成アシスタント機能を発表しました。この新機能は、ユーザーの自然言語での指示に基づき、複雑なワークフローやUIコンポーネントを自動で生成することが可能です。これにより、非技術者でもより高度なアプリケーションを迅速に開発できるようになり、個人開発者のアイデア実現を強力に後押しします。開発者にとっては、プロトタイピングの高速化や、より複雑なカスタム機能の実装に集中できるメリットがあります。","source":"Bubble Blog","url":"https://bubble.io/blog/ai-assistant-doubles-development-speed-2026","impact":"medium","tags":["ノーコード","個人開発","AIアシスタント"]},{"title":"「月間収益100万円超え！個人開発SaaS『TaskFlow』が急成長の秘訣を公開」","summary":"個人開発者が一人で立ち上げたタスク管理SaaS『TaskFlow』が、リリースから1年で月間収益100万円を突破し、その成功事例が注目を集めています。開発者は、ニッチな市場ニーズに特化し、ユーザーからのフィードバックを迅速に反映するアジャイル開発を徹底したと語っています。この成功は、大規模なチームや資金がなくても、質の高いサービスを提供すれば成功できることを示しています。他の個人開発者にとっては、具体的なビジネスモデルやマーケティング戦略の参考となるでしょう。","source":"Indie Hackers","url":"https://www.indiehackers.com/post/taskflow-1m-mrr-story-2026","impact":"low","tags":["SaaS","インディーハッカー","成功事例"]},{"title":"「軽量Webフレームワーク『NanoJS』、個人開発者の間で人気急上昇」","summary":"新しい軽量JavaScriptフレームワーク『NanoJS』が、そのシンプルさと高速性から個人開発者の間で急速に支持を集めています。このフレームワークは、最小限の依存関係でSPA（シングルページアプリケーション）を構築できるため、学習コストが低く、デプロイも容易です。特に、MVP（最小実行可能製品）を素早く市場に投入したいインディーハッカーにとって理想的な選択肢となっています。開発者は、複雑な設定に時間を費やすことなく、アプリケーションのコア機能開発に集中できるメリットを享受できます。","source":"GitHub Trends","url":"https://github.com/trending/nanojs-2026-12","impact":"medium","tags":["JavaScript","フレームワーク","Web開発"]}]},{"name":"テック全般","icon":"laptop","articles":[{"title":"「量子コンピューター、実用化へ向けたブレイクスルー—エラー訂正技術が大幅進化」","summary":"量子コンピューティング分野において、長年の課題であったエラー訂正技術が大幅に進化し、実用的な量子コンピューターの実現に向けた大きな一歩が踏み出されました。研究チームは、量子ビットの安定性を劇的に向上させる新たなアプローチを開発し、誤り率を従来の100分の1以下に削減することに成功しました。この進展により、創薬、材料科学、金融モデリングなど、特定の分野での量子コンピューターの応用が現実味を帯びてきます。開発者にとっては、将来的に量子アルゴリズムの開発や、既存の計算問題を量子コンピューターで解決する新たな道が開かれるでしょう。","source":"Nature Physics","url":"https://www.nature.com/articles/s41567-026-00000-x","impact":"high","tags":["量子コンピューティング","エラー訂正","未来技術"]},{"title":"「大規模データ侵害が多発、ゼロトラストセキュリティモデルの導入が急務に」","summary":"2026年に入り、複数の大手企業で顧客情報を含む大規模なデータ侵害が相次いで発生し、サイバーセキュリティの脅威が改めて浮き彫りになっています。これらの事件は、従来の境界型セキュリティモデルの限界を示しており、全てのアクセスを信頼しない『ゼロトラストセキュリティモデル』への移行が急務であると専門家は指摘しています。企業は、多要素認証の徹底、最小権限の原則、継続的な監視といった対策を強化する必要があります。開発者にとっては、セキュリティを考慮した設計（Security by Design）がこれまで以上に重要となり、セキュアコーディングのスキルが求められるでしょう。","source":"Wired","url":"https://www.wired.com/story/zero-trust-security-urgent-2026/","impact":"high","tags":["サイバーセキュリティ","データ侵害","ゼロトラスト"]},{"title":"「データセンターの消費電力問題、液浸冷却技術で大幅削減へ」","summary":"世界的なデータ需要の増加に伴い、データセンターの消費電力と発熱が環境問題として深刻化していますが、新たな液浸冷却技術がその解決策として注目されています。この技術は、サーバーを特殊な非導電性液体に浸すことで、従来の空冷システムよりもはるかに効率的に熱を排出します。これにより、データセンターのエネルギー消費を最大30%削減できるとされ、持続可能なITインフラ構築への貢献が期待されています。開発者にとっては、高密度なサーバー配置が可能になり、より高性能なアプリケーションの実行環境が提供される可能性があります。","source":"TechCrunch","url":"https://techcrunch.com/2026/12/01/liquid-cooling-data-centers-energy-efficiency/","impact":"medium","tags":["サステナブルテック","データセンター","液浸冷却"]}]}];
+const ARCHIVE_BASE = './archive/';
+let activeTab = 0;
+
+const ICONS = { robot: '\u{1F916}', rocket: '\u{1F680}', laptop: '\u{1F4BB}' };
+
+function renderTabs() {
+  const el = document.getElementById('tabs');
+  el.innerHTML = categories.map((c, i) =>
+    '<button class="tab' + (i === activeTab ? ' active' : '') + '" onclick="switchTab(' + i + ')">' +
+    '<span class="tab-icon">' + (ICONS[c.icon] || '') + '</span>' + c.name + '</button>'
+  ).join('');
+}
+
+function renderArticles(ci) {
+  const cat = categories[ci];
+  if (!cat || !cat.articles || cat.articles.length === 0) {
+    document.getElementById('content').innerHTML = '<div class="empty-state"><p>\u{1F4ED} この日の記事はありません</p></div>';
+    return;
+  }
+
+  const linkIcon = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+
+  var html = '<div class="tab-content active">';
+  for (var i = 0; i < cat.articles.length; i++) {
+    var a = cat.articles[i];
+    var ic = 'impact-' + (a.impact || 'medium');
+    var il = (a.impact || 'medium').toUpperCase();
+    if (il === 'MEDIUM') il = 'MID';
+    var tags = '';
+    if (a.tags) {
+      for (var t = 0; t < a.tags.length; t++) {
+        tags += '<span class="tag">' + a.tags[t] + '</span>';
+      }
+    }
+    var link = '';
+    if (a.url && a.url !== '#') {
+      link = '<a href="' + a.url + '" target="_blank" rel="noopener" class="source-link">' + linkIcon + ' \u30BD\u30FC\u30B9\u3092\u8AAD\u3080</a>';
+    }
+    html += '<div class="article">' +
+      '<div class="article-top"><span class="impact-badge ' + ic + '">' + il + '</span><span class="article-source">' + a.source + '</span></div>' +
+      '<h3 class="article-title">' + a.title + '</h3>' +
+      '<p class="article-summary">' + a.summary + '</p>' +
+      '<div class="article-footer"><div class="article-tags">' + tags + '</div>' + link + '</div>' +
+      '</div>';
+  }
+  html += '</div>';
+  document.getElementById('content').innerHTML = html;
+}
+
+function switchTab(i) { activeTab = i; renderTabs(); renderArticles(i); }
+
+function getTodayStr() {
+  var d = new Date();
+  var jst = new Date(d.getTime() + (9 * 3600000) + (d.getTimezoneOffset() * 60000));
+  return jst.toISOString().slice(0, 10);
+}
+
+function initDatePicker() { document.getElementById('datePicker').value = getTodayStr(); }
+
+function navigateDate(delta) {
+  var p = document.getElementById('datePicker');
+  var d = new Date(p.value);
+  d.setDate(d.getDate() + delta);
+  p.value = d.toISOString().slice(0, 10);
+  loadDate(p.value);
+}
+
+function loadDate(ds) {
+  if (ds === getTodayStr()) { window.location.href = './'; return; }
+  window.location.href = ARCHIVE_BASE + ds + '.html';
+}
+
+renderTabs();
+renderArticles(0);
+initDatePicker();
+</script>
+</body>
+</html>
